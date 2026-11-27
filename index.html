@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>MOONLY — тест об отношениях</title>
+<style>
+:root{--bg:#090e1b;--panel:#111a2c;--gold:#e8c77a;--muted:#aab4c8;--white:#f7f4ec;--line:#293650}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#253454 0%,#0b1222 42%,var(--bg) 78%);color:var(--white);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}.wrap{width:min(1000px,92%);margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}.brand{font-weight:850;letter-spacing:.22em;color:var(--gold);font-size:21px}.nav small,.muted{color:var(--muted)}
+.hero{text-align:center;padding:64px 0 42px}.moon{font-size:58px;filter:drop-shadow(0 0 22px #e8c77a66)}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:700}.hero h1{font-size:clamp(34px,7vw,64px);line-height:1.06;max-width:820px;margin:18px auto}.hero p{color:var(--muted);max-width:590px;margin:0 auto 26px;font-size:18px}
+.btn{border:0;border-radius:999px;background:linear-gradient(135deg,#f2d995,#c99b48);color:#171522;font-weight:800;padding:14px 24px}.btn.secondary{background:transparent;color:var(--white);border:1px solid var(--line)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.section{padding:25px 0 55px}.section h2{text-align:center;font-size:27px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}.card{background:linear-gradient(160deg,#17243b,#101828);border:1px solid var(--line);border-radius:20px;padding:22px}.card .ico{font-size:28px}.card h3{margin:10px 0 5px}.card p{color:var(--muted);font-size:14px;margin:0}
+.quizbox{max-width:720px;margin:25px auto 65px;background:#101a2c;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,38px);box-shadow:0 20px 70px #0005}.progress{height:5px;background:#293650;border-radius:9px;overflow:hidden;margin:14px 0 28px}.bar{height:100%;width:0;background:var(--gold);transition:width .2s}.qmeta{color:var(--gold);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.question{font-size:clamp(23px,4vw,32px);line-height:1.2;margin:12px 0 22px}.answers{display:grid;gap:10px}.answer{width:100%;text-align:left;padding:15px 17px;border-radius:14px;background:#17243a;border:1px solid #31415f;color:var(--white)}.answer:hover,.answer:focus{border-color:var(--gold);background:#202e48}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}.hidden{display:none!important}.result{text-align:center}.result h2{font-size:30px}.result p{color:#c1cad9}.result-card,.paywall{border:1px solid var(--line);border-radius:18px;padding:20px;margin:20px 0;text-align:left;background:#17243a}.paywall{border-color:#8e7441;background:linear-gradient(135deg,#25233a,#18243a)}.price{font-size:34px;color:var(--gold);font-weight:800}.foot{border-top:1px solid var(--line);padding:24px 0 38px;color:#8591a8;font-size:12px;text-align:center}
+@media(max-width:720px){.cards{grid-template-columns:1fr}.hero{padding-top:42px}.actions{flex-direction:column-reverse}.actions button{width:100%}}
+</style>
+</head>
+<body>
+<header class="wrap nav"><div class="brand">MOONLY</div><small>Тесты для самопознания</small></header>
+<main class="wrap">
+<section class="hero" id="home"><div class="moon">☾</div><div class="eyebrow">Твой личный момент ясности</div>
+<h1>Это конец или просто пауза?</h1>
+<p>Ответь на 8 вопросов и получи бережный разбор ситуации в отношениях. Без осуждения и готовых диагнозов.</p>
+<button class="btn" onclick="startQuiz()">Пройти бесплатный тест</button><p style="font-size:12px;margin-top:13px">3–4 минуты · Бесплатно · Результат сразу</p></section>
+<section class="section" id="features"><h2>Что ты получишь</h2><div class="cards">
+<article class="card"><div class="ico">☾</div><h3>Разобраться в себе</h3><p>Увидеть, какие чувства и ожидания сейчас важнее всего.</p></article>
+<article class="card"><div class="ico">✧</div><h3>Взгляд со стороны</h3><p>Отделить факты от догадок и заметить повторяющиеся сценарии.</p></article>
+<article class="card"><div class="ico">♡</div><h3>Следующий шаг</h3><p>Получить вопросы для спокойного разговора и личных выводов.</p></article>
+</div></section>
+<section id="quiz" class="quizbox hidden"><div id="quizView"><div class="qmeta" id="qmeta"></div><div class="progress"><div class="bar" id="bar"></div></div><h2 class="question" id="question"></h2><div class="answers" id="answers"></div><div class="actions"><button class="btn secondary" id="back" onclick="prevQuestion()">Назад</button><button class="btn" id="next" onclick="nextQuestion()" disabled>Далее</button></div></div><div id="resultView" class="result hidden"></div></section>
+</main>
+<footer class="foot"><div class="wrap">MOONLY · Развлекательный материал для саморефлексии. Тест не определяет чувства другого человека, не предсказывает будущее и не заменяет помощь специалиста.</div></footer>
+<script>
+const questions=[
+{q:"Что сейчас точнее всего описывает ваши отношения?",a:["Мы почти не общаемся, и это тревожит","Общение есть, но стало холоднее","Мы взяли паузу по взаимному решению","То близость, то дистанция"]},
+{q:"Кто чаще инициирует контакт?",a:["В основном я","В основном другой человек","Примерно поровну","Почти никто — общение затихло"]},
+{q:"Что происходит при сложном разговоре?",a:["Мы стараемся спокойно обсудить","Кто-то закрывается или уходит от темы","Разговор быстро превращается в спор","Откладываем разговор на потом"]},
+{q:"Что тебе сейчас нужнее всего?",a:["Честный и ясный ответ","Время разобраться в себе","Восстановить доверие и близость","Понять, стоит ли продолжать отношения"]},
+{q:"Как давно длится неопределённость?",a:["Несколько дней","Несколько недель","Несколько месяцев","Давно, это повторяется"]},
+{q:"Что ты уже пробовал(а)?",a:["Предлагал(а) поговорить напрямую","Давал(а) пространство и время","Пытался(ась) восстановить контакт","Пока не понимаю, с чего начать"]},
+{q:"Насколько слова совпадают с действиями?",a:["В основном совпадают","Иногда есть расхождения","Часто обещания не выполняются","Мне трудно оценить"]},
+{q:"Какой следующий шаг кажется здоровым?",a:["Спокойно обсудить ожидания и границы","Взять время и определить срок паузы","Обозначить, что мне подходит, а что нет","Сначала понять собственные потребности"]}
+];
+let index=0,answers=[];
+function startQuiz(){document.getElementById('features').classList.add('hidden');document.getElementById('home').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');renderQuestion();window.scrollTo({top:0,behavior:'smooth'})}
+function renderQuestion(){let q=questions[index];document.getElementById('qmeta').textContent=`Вопрос ${index+1} из ${questions.length}`;document.getElementById('bar').style.width=(index/questions.length*100)+'%';document.getElementById('question').textContent=q.q;let box=document.getElementById('answers');box.innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=a;if(answers[index]===i)b.style.borderColor='var(--gold)';b.onclick=()=>{answers[index]=i;renderQuestion()};box.appendChild(b)});document.getElementById('back').disabled=index===0;document.getElementById('next').disabled=answers[index]===undefined;document.getElementById('next').textContent=index===questions.length-1?'Получить результат':'Далее'}
+function prevQuestion(){if(index>0){index--;renderQuestion()}}
+function nextQuestion(){if(answers[index]===undefined)return;if(index<questions.length-1){index++;renderQuestion()}else showResult()}
+function showResult(){document.getElementById('quizView').classList.add('hidden');let v=document.getElementById('resultView');v.classList.remove('hidden');let title='Тебе нужна ясность, а не догадки',body='Сейчас особенно важно отделить то, что ты точно знаешь, от того, что приходится додумывать. Тест не может определить чувства другого человека или предсказать будущее.';if(answers[4]===3||answers[6]===2){title='Похоже, неопределённость затянулась';body='Возможно, ситуация повторяется или длится давно. Полезно обозначить свои потребности, границы и срок, после которого ты пересмотришь решение.'}else if(answers[2]===0&&answers[7]===0){title='Есть пространство для разговора';body='Ты отмечаешь готовность обсуждать трудности. Попробуй договориться о спокойном разговоре: чего хочет каждый и какие изменения будут заметны на практике.'}
+v.innerHTML=`<div class="moon">☾</div><div class="eyebrow">Твой предварительный результат</div><h2>${title}</h2><p>${body}</p><div class="result-card"><b>Три вопроса для себя</b><ol><li>Какие факты я знаю наверняка?</li><li>Что мне необходимо, чтобы чувствовать уважение и безопасность?</li><li>Какой разговор или шаг поможет получить ясность?</li></ol></div><div class="paywall"><div class="eyebrow">Расширенный разбор — следующий этап</div><h3>Твоя персональная карта отношений</h3><p>Подробный разбор ответов, вопросы для разговора и план следующих шагов.</p><div class="price">$9.99</div><p style="font-size:12px">Оплата пока не подключена. Это демонстрация будущего продукта; деньги сейчас не списываются.</p><button class="btn secondary" onclick="alert('Спасибо! Подключение оплаты — следующий этап.')">Мне интересно</button></div><p style="font-size:12px">Материал для размышления, не психологическая диагностика.</p><button class="btn" onclick="location.reload()">Пройти ещё раз</button>`;document.getElementById('bar').style.width='100%';window.scrollTo({top:0,behavior:'smooth'})}
+</script>
+</body></html>
